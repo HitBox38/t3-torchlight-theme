@@ -48,6 +48,8 @@ Paste this into a T3 Code thread:
 - Sidebar effects respond to hover, the selected thread, and thread activity.
 - In the thread details card, the context and usage-limit meters burn toward their tip. Near a limit they smoulder; at the limit they flicker red.
 - Focused text fields and open selects flicker like a small torch, and switches that are on glow like embers.
+- Looping effects animate only opacity, transforms and brightness, so the compositor runs them without touching T3's main thread. The send burst, typing embers and running-thread sparks are the exceptions, and run only while they play.
+- The hearth, selected-thread and switch flicker, and the running-thread sparks, rest while T3 isn't the focused window (or nothing in it has focus).
 - The theme reduces its decorative motion when the system requests reduced motion.
 - Some effects follow T3's UI selectors. Future layout changes may require CSS updates.
 - Sidebar status effects, the send burst, and the details card's running-item sparks read T3's English labels. In other languages they stay off; the composer torch, typing embers, hover and selected-thread effects still work.
@@ -55,7 +57,7 @@ Paste this into a T3 Code thread:
 ## Change the theme yourself
 
 - `palette.json` contains the theme metadata and both color palettes.
-- `theme.css` contains the styles and animations, with comments describing each effect and the variables that drive it.
+- `theme.css` contains the styles and animations, with comments describing each effect and the variables that drive it. Its opening comment lists the performance rules the effects follow.
 - `build.py` combines them into the installable `torchlight.json`, strips comments and whitespace, and checks T3's 100,000-character CSS limit.
 
 After editing the sources, rebuild and install:
