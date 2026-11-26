@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-CSS_LIMIT = 20_000
+CSS_LIMIT = 100_000
 
 
 def compact_css(css: str) -> str:

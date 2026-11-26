@@ -1,6 +1,6 @@
 # Torchlight
 
-A firelit theme for [T3 Code](https://t3.codes): soot-brown panels, warm ivory text, and orange accents. Focus the composer and its border flickers like a torch. Embers rise as you write, while sparks follow active threads through the sidebar.
+A firelit theme for [T3 Code](https://t3.codes): soot-brown panels, warm ivory text, and orange accents. Focus the composer and its border flickers like a torch. Embers rise as you write, while sparks follow active threads through the sidebar. Usage meters burn like fuses, text fields catch the torch when focused, and menus and dialogs are lit from their top edge.
 
 Includes a dark palette and a parchment-like light variant, with matching terminal colors and reduced-motion support. All effects are CSS; no external images, fonts, or services are needed.
 
@@ -18,10 +18,10 @@ t3 theme set torchlight.json
 
 T3 applies Torchlight to connected desktop and web clients. The theme defaults to dark and includes a light variant; choose your appearance in Settings → Appearance.
 
-To switch back, pick another theme in the theme picker or run:
+To switch back, pick another theme in the theme picker or run this to return to the stock T3 Code theme:
 
 ```sh
-t3 theme set t3-chat
+t3 theme set t3-code
 ```
 
 ### Let your agent install it
@@ -39,21 +39,24 @@ Paste this into a T3 Code thread:
 
 ## Requirements
 
-- A recent T3 Code build with custom themes, such as the November 2026 Nightly.
+- T3 Code 0.1.11 or newer. Earlier builds limit theme CSS to 20,000 characters, and Torchlight's is larger.
 - Desktop or web. T3's mobile app does not use custom themes.
 
 ## Notes
 
 - Focus the composer and type to see the firelight and drifting embers.
 - Sidebar effects respond to hover, the selected thread, and thread activity.
+- In the thread details card, the context and usage-limit meters burn toward their tip. Near a limit they smoulder; at the limit they flicker red.
+- Focused text fields and open selects flicker like a small torch, and switches that are on glow like embers.
 - The theme reduces its decorative motion when the system requests reduced motion.
 - Some effects follow T3's UI selectors. Future layout changes may require CSS updates.
+- Sidebar status effects, the send burst, and the details card's running-item sparks read T3's English labels. In other languages they stay off; the composer torch, typing embers, hover and selected-thread effects still work.
 
 ## Change the theme yourself
 
 - `palette.json` contains the theme metadata and both color palettes.
-- `theme.css` contains the styles and animations.
-- `build.py` combines them into the installable `torchlight.json` and checks T3's 20,000-character CSS limit.
+- `theme.css` contains the styles and animations, with comments describing each effect and the variables that drive it.
+- `build.py` combines them into the installable `torchlight.json`, strips comments and whitespace, and checks T3's 100,000-character CSS limit.
 
 After editing the sources, rebuild and install:
 

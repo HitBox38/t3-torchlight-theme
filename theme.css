@@ -1,161 +1,170 @@
-/* Torchlight: composer firelight, drifting embers, and sidebar sparks. */
-@property --Ts{
+/* Torchlight: composer firelight, drifting embers, and sidebar sparks.
+   build.py strips comments and whitespace, so notes here cost nothing. */
+
+/* Registered numbers so the flame, heat and burst values can be animated and
+   transitioned. --torch-* drive the composer flame; --hearth-* the glow behind
+   the chat; --burst-* the send burst. */
+@property --torch-swell{
   syntax:"<number>";
   inherits:false;
   initial-value:.85
 }
-@property --Tf{
+@property --torch-flicker{
   syntax:"<number>";
   inherits:false;
   initial-value:.5
 }
-@property --Tc{
+@property --torch-crackle{
   syntax:"<number>";
   inherits:false;
   initial-value:0
 }
-@property --Tw{
+@property --torch-sway{
   syntax:"<number>";
   inherits:false;
   initial-value:0
 }
-@property --Th{
+@property --hearth-heat{
   syntax:"<number>";
   inherits:true;
   initial-value:0
 }
-@property --Tg{
+@property --hearth-glow{
   syntax:"<number>";
   inherits:true;
   initial-value:.65
 }
-@property --Tt{
+@property --hearth-stoked{
   syntax:"<number>";
   inherits:true;
   initial-value:0
 }
-@property --Tl{
+@property --burst-spent{
   syntax:"<number>";
   inherits:true;
   initial-value:0
 }
-@property --Ta{
+@property --burst-armed{
   syntax:"<number>";
   inherits:true;
   initial-value:0
 }
-@property --Ty{
+@property --burst-flight{
   syntax:"<number>";
   inherits:true;
   initial-value:-9
 }
-@property --Tn{
+@property --hearth-fuel{
   syntax:"<number>";
   inherits:true;
   initial-value:0
 }
-@keyframes Ks{
+
+/* Composer flame: four out-of-phase signals (slow swell, fast flicker,
+   crackle, sideways sway) mix into one intensity. */
+@keyframes torch-swell{
   0%,to{
-    --Ts:.78
+    --torch-swell:.78
   }
   11%{
-    --Ts:.9
+    --torch-swell:.9
   }
   23%{
-    --Ts:.73
+    --torch-swell:.73
   }
   37%{
-    --Ts:.97
+    --torch-swell:.97
   }
   49%{
-    --Ts:.82
+    --torch-swell:.82
   }
   61%{
-    --Ts:1
+    --torch-swell:1
   }
   72%{
-    --Ts:.7
+    --torch-swell:.7
   }
   86%{
-    --Ts:.93
+    --torch-swell:.93
   }
 }
-@keyframes Kf{
+@keyframes torch-flicker{
   0%,to{
-    --Tf:.55
+    --torch-flicker:.55
   }
   7%{
-    --Tf:.85
+    --torch-flicker:.85
   }
   15%{
-    --Tf:.4
+    --torch-flicker:.4
   }
   22%{
-    --Tf:.72
+    --torch-flicker:.72
   }
   30%{
-    --Tf:.08
+    --torch-flicker:.08
   }
   35%{
-    --Tf:.6
+    --torch-flicker:.6
   }
   47%{
-    --Tf:.95
+    --torch-flicker:.95
   }
   56%{
-    --Tf:.48
+    --torch-flicker:.48
   }
   63%{
-    --Tf:.82
+    --torch-flicker:.82
   }
   71%{
-    --Tf:.28
+    --torch-flicker:.28
   }
   78%{
-    --Tf:.76
+    --torch-flicker:.76
   }
   88%{
-    --Tf:.42
+    --torch-flicker:.42
   }
   94%{
-    --Tf:1
+    --torch-flicker:1
   }
 }
-@keyframes Kc{
+@keyframes torch-crackle{
   0%,67%,to{
-    --Tc:0
+    --torch-crackle:0
   }
   18%{
-    --Tc:1
+    --torch-crackle:1
   }
   34%{
-    --Tc:.2
+    --torch-crackle:.2
   }
   51%{
-    --Tc:.85
+    --torch-crackle:.85
   }
   83%{
-    --Tc:.6
+    --torch-crackle:.6
   }
 }
-@keyframes Kw{
+@keyframes torch-sway{
   0%,to{
-    --Tw:-1
+    --torch-sway:-1
   }
   27%{
-    --Tw:.4
+    --torch-sway:.4
   }
   41%{
-    --Tw:-.3
+    --torch-sway:-.3
   }
   63%{
-    --Tw:1
+    --torch-sway:1
   }
   82%{
-    --Tw:.1
+    --torch-sway:.1
   }
 }
-@keyframes Kg{
+/* Hearth glow behind the chat. */
+@keyframes hearth-flicker{
   0%,to{
     opacity:.85
   }
@@ -202,7 +211,7 @@
     opacity:.66
   }
 }
-@keyframes Kh{
+@keyframes hearth-breathe{
   0%,to{
     scale:1 .93
   }
@@ -213,7 +222,7 @@
     scale:.98 .97
   }
 }
-@keyframes Kv{
+@keyframes hearth-sway{
   0%,to{
     translate:-10px
   }
@@ -227,7 +236,10 @@
     translate:12px
   }
 }
-@keyframes Kr{
+/* Typing embers and the send burst. The first ten background layers are
+   drifting embers; the last twelve are burst sparks positioned by
+   --burst-flight. */
+@keyframes embers-rise{
   50%{
     background-position:-6px -340px,8px -630px,14px -540px,-12px -450px,-7px -390px,10px -600px,-11px -460px,6px -480px,-5px -500px,12px -400px,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0
   }
@@ -235,7 +247,7 @@
     background-position:0 -680px,0 -1260px,0 -1080px,0 -900px,0 -780px,0 -1200px,0 -920px,0 -960px,0 -1000px,0 -800px,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0
   }
 }
-@keyframes Kt{
+@keyframes embers-twinkle{
   0%,to{
     opacity:.9
   }
@@ -258,10 +270,10 @@
     opacity:.85
   }
 }
-@keyframes Kb{
+@keyframes embers-burst{
   0%{
     filter:opacity(1);
-    --Ty:0
+    --burst-flight:0
   }
   12%{
     filter:opacity(1) brightness(1.8)
@@ -270,56 +282,64 @@
     filter:opacity(.9) brightness(1.2)
   }
   to{
-    --Ty:1;
+    --burst-flight:1;
     filter:opacity(0);
     translate:0 -14%;
     scale:1.18
   }
 }
+/* The focused composer burns like a torch. With a banner attached (such as a
+   question prompt), the glow moves to the composer under it so the outline
+   keeps its shape. */
 [data-slot=composer-host]{
   transition:box-shadow .5s;
   &:focus-within{
-    --Ti:calc(var(--Ts)*(.7 + .22*var(--Tf) + .08*var(--Tc)));
-    animation:Ks 5.3s ease-in-out infinite,Kf 1.37s linear infinite,Kc .43s linear infinite,Kw 3.1s ease-in-out infinite;
-    --To:color-mix(in oklab,#ffc879 calc(var(--Ti)*100%),#d8401a);
-    --chat-composer-outline:rgb(from var(--To) r g b/calc(.3 + var(--Ti)*.45));
-    --Tb:calc(var(--Tw)*5px) calc(-2px - var(--Ti)*5px) calc(14px + var(--Ti)*18px) calc(-7px + var(--Ti)*4px) rgb(from var(--To) r g b/calc(.22 + var(--Ti)*.48)),calc(var(--Tw)*9px) calc(-6px - var(--Ti)*10px) calc(44px + var(--Ti)*30px) -14px rgb(255 106 43/calc(.08 + var(--Ti)*.22));
-    box-shadow:var(--Tb);
+    --torch-intensity:calc(var(--torch-swell)*(.7 + .22*var(--torch-flicker) + .08*var(--torch-crackle)));
+    animation:torch-swell 5.3s ease-in-out infinite,torch-flicker 1.37s linear infinite,torch-crackle .43s linear infinite,torch-sway 3.1s ease-in-out infinite;
+    --torch-flame:color-mix(in oklab,#ffc879 calc(var(--torch-intensity)*100%),#d8401a);
+    --chat-composer-outline:rgb(from var(--torch-flame) r g b/calc(.3 + var(--torch-intensity)*.45));
+    --torch-glow:calc(var(--torch-sway)*5px) calc(-2px - var(--torch-intensity)*5px) calc(14px + var(--torch-intensity)*18px) calc(-7px + var(--torch-intensity)*4px) rgb(from var(--torch-flame) r g b/calc(.22 + var(--torch-intensity)*.48)),calc(var(--torch-sway)*9px) calc(-6px - var(--torch-intensity)*10px) calc(44px + var(--torch-intensity)*30px) -14px rgb(255 106 43/calc(.08 + var(--torch-intensity)*.22));
+    box-shadow:var(--torch-glow);
     html:not(.dark) &{
-      --To:color-mix(in oklab,#f76707 calc(var(--Ti)*100%),#c2410c);
-      --chat-composer-outline:rgb(from var(--To) r g b/calc(.2 + var(--Ti)*.35));
-      --Tb:calc(var(--Tw)*5px) calc(-2px - var(--Ti)*5px) calc(14px + var(--Ti)*18px) calc(-7px + var(--Ti)*4px) rgb(from var(--To) r g b/calc(.12 + var(--Ti)*.3)),calc(var(--Tw)*9px) calc(-6px - var(--Ti)*10px) calc(44px + var(--Ti)*30px) -14px rgb(from var(--To) r g b/calc(.04 + var(--Ti)*.12))
+      --torch-flame:color-mix(in oklab,#f76707 calc(var(--torch-intensity)*100%),#c2410c);
+      --chat-composer-outline:rgb(from var(--torch-flame) r g b/calc(.2 + var(--torch-intensity)*.35));
+      --torch-glow:calc(var(--torch-sway)*5px) calc(-2px - var(--torch-intensity)*5px) calc(14px + var(--torch-intensity)*18px) calc(-7px + var(--torch-intensity)*4px) rgb(from var(--torch-flame) r g b/calc(.12 + var(--torch-intensity)*.3)),calc(var(--torch-sway)*9px) calc(-6px - var(--torch-intensity)*10px) calc(44px + var(--torch-intensity)*30px) -14px rgb(from var(--torch-flame) r g b/calc(.04 + var(--torch-intensity)*.12))
     }
     &:has([data-composer-banner-surface=attached]){
       box-shadow:none;
       [data-chat-composer-main-surface]{
-        box-shadow:var(--Tb)
+        box-shadow:var(--torch-glow)
       }
     }
   }
 }
+/* Chat area. ::before is the hearth glow; ::after holds the embers.
+   Heat builds over 12s while the composer has text; 2, 4 and 7 typed lines add
+   fuel. The send burst plays only in the first 2s after the Stop button
+   appears (then --burst-spent latches) and only if the composer held text in
+   the last 3s (--burst-armed), so page loads and mid-reply edits stay quiet. */
 [data-workspace-area=conversation]{
   isolation:isolate;
   overflow:clip;
-  transition:--Tn 1.2s;
-  --E1:#ffd08a;
-  --E2:#ff7f36;
-  --E3:#ff6a2b;
+  transition:--hearth-fuel 1.2s;
+  --ember-core:#ffd08a;
+  --ember-body:#ff7f36;
+  --ember-halo:#ff6a2b;
   background-image:radial-gradient(75% 40% at bottom,#ff6a2b17,#0000 72%);
   html:not(.dark) &{
     background-image:radial-gradient(75% 40% at bottom,#e8590c14,#0000 72%);
-    --E1:#ff6a00;
-    --E2:#d9480f;
-    --E3:#f08c00
+    --ember-core:#ff6a00;
+    --ember-body:#d9480f;
+    --ember-halo:#f08c00
   }
   &:has(~* .composer-tiptap :is(p:nth-child(2),br:not([class]))){
-    --Tn:.12
+    --hearth-fuel:.12
   }
   &:has(~* .composer-tiptap :is(p:nth-child(4),br:not([class]):nth-of-type(3))){
-    --Tn:.25
+    --hearth-fuel:.25
   }
   &:has(~* .composer-tiptap :is(p:nth-child(7),br:not([class]):nth-of-type(6))){
-    --Tn:.4
+    --hearth-fuel:.4
   }
   &::before,&::after{
     content:"";
@@ -330,29 +350,29 @@
   }
   &::before{
     height:80%;
-    transition:--Tg .8s,--Th 1.5s ease-out,--Tt .6s;
-    filter:opacity(var(--Tg)) brightness(calc(1 + .8*min(1,.7*var(--Th) + var(--Tn)*var(--Tt))));
-    animation:Kg 4.7s linear infinite,Kh 7.9s ease-in-out infinite,Kv 3.3s ease-in-out infinite;
+    transition:--hearth-glow .8s,--hearth-heat 1.5s ease-out,--hearth-stoked .6s;
+    filter:opacity(var(--hearth-glow)) brightness(calc(1 + .8*min(1,.7*var(--hearth-heat) + var(--hearth-fuel)*var(--hearth-stoked))));
+    animation:hearth-flicker 4.7s linear infinite,hearth-breathe 7.9s ease-in-out infinite,hearth-sway 3.3s ease-in-out infinite;
     background:radial-gradient(58% 72% at bottom,#ff6a2b3d,#ff7f3617 45%,#0000 75%)
   }
   html:not(.dark) &::before{
     background:radial-gradient(58% 72% at bottom,#f2700f45,#e8590c1a 45%,#0000 75%);
-    filter:opacity(calc(var(--Tg)*(.5 + .5*min(1,.7*var(--Th) + var(--Tn)*var(--Tt)))))
+    filter:opacity(calc(var(--hearth-glow)*(.5 + .5*min(1,.7*var(--hearth-heat) + var(--hearth-fuel)*var(--hearth-stoked)))))
   }
   &:has(~* .composer-tiptap:focus-within)::before{
-    --Tg:1
+    --hearth-glow:1
   }
   &:not(:has(~* .composer-tiptap p:only-child>.ProseMirror-trailingBreak:only-child)){
     &::after{
-      --Th:1;
-      --Ta:1;
-      transition:filter .7s,--Th 12s cubic-bezier(.2,.5,.4,1),--Tl 0s 2s
+      --hearth-heat:1;
+      --burst-armed:1;
+      transition:filter .7s,--hearth-heat 12s cubic-bezier(.2,.5,.4,1),--burst-spent 0s 2s
     }
     &:has(~* .composer-tiptap:focus-within){
       &::before{
-        --Tt:1;
-        --Th:1;
-        transition:--Tg .8s,--Th 12s cubic-bezier(.2,.5,.4,1),--Tt .6s
+        --hearth-stoked:1;
+        --hearth-heat:1;
+        transition:--hearth-glow .8s,--hearth-heat 12s cubic-bezier(.2,.5,.4,1),--hearth-stoked .6s
       }
       &::after{
         filter:opacity(1);
@@ -362,34 +382,36 @@
   }
   &::after{
     height:90%;
-    --Te:min(1,.15 + .7*var(--Th) + var(--Tn));
-    --T1:clamp(0,var(--Te)*5,1);
-    --T2:clamp(0,var(--Te)*5 - 1.25,1);
-    --T3:clamp(0,var(--Te)*5 - 2.5,1);
-    --T4:clamp(0,var(--Te)*5 - 3.6,1);
-    --D1:rgb(from var(--E1) r g b/var(--T1)) 0 1.4px,rgb(from var(--E2) r g b/calc(var(--T1)*.8)) 2.3px,rgb(from var(--E3) r g b/calc(var(--T1)*.22)) 4px,#0000 6px;
-    --D2:rgb(from var(--E1) r g b/var(--T2)) 0 1.7px,rgb(from var(--E2) r g b/calc(var(--T2)*.8)) 2.7px,rgb(from var(--E3) r g b/calc(var(--T2)*.22)) 5px,#0000 7px;
-    --D3:rgb(from var(--E1) r g b/var(--T3)) 0 1.2px,rgb(from var(--E2) r g b/calc(var(--T3)*.8)) 2px,rgb(from var(--E3) r g b/calc(var(--T3)*.22)) 3.6px,#0000 5.5px;
-    --D4:rgb(from var(--E1) r g b/var(--T4)) 0 1px,rgb(from var(--E2) r g b/calc(var(--T4)*.8)) 1.7px,rgb(from var(--E3) r g b/calc(var(--T4)*.22)) 3px,#0000 4.5px;
+    --ember-density:min(1,.15 + .7*var(--hearth-heat) + var(--hearth-fuel));
+    --ember-tier-1:clamp(0,var(--ember-density)*5,1);
+    --ember-tier-2:clamp(0,var(--ember-density)*5 - 1.25,1);
+    --ember-tier-3:clamp(0,var(--ember-density)*5 - 2.5,1);
+    --ember-tier-4:clamp(0,var(--ember-density)*5 - 3.6,1);
+    --ember-dot-1:rgb(from var(--ember-core) r g b/var(--ember-tier-1)) 0 1.4px,rgb(from var(--ember-body) r g b/calc(var(--ember-tier-1)*.8)) 2.3px,rgb(from var(--ember-halo) r g b/calc(var(--ember-tier-1)*.22)) 4px,#0000 6px;
+    --ember-dot-2:rgb(from var(--ember-core) r g b/var(--ember-tier-2)) 0 1.7px,rgb(from var(--ember-body) r g b/calc(var(--ember-tier-2)*.8)) 2.7px,rgb(from var(--ember-halo) r g b/calc(var(--ember-tier-2)*.22)) 5px,#0000 7px;
+    --ember-dot-3:rgb(from var(--ember-core) r g b/var(--ember-tier-3)) 0 1.2px,rgb(from var(--ember-body) r g b/calc(var(--ember-tier-3)*.8)) 2px,rgb(from var(--ember-halo) r g b/calc(var(--ember-tier-3)*.22)) 3.6px,#0000 5.5px;
+    --ember-dot-4:rgb(from var(--ember-core) r g b/var(--ember-tier-4)) 0 1px,rgb(from var(--ember-body) r g b/calc(var(--ember-tier-4)*.8)) 1.7px,rgb(from var(--ember-halo) r g b/calc(var(--ember-tier-4)*.22)) 3px,#0000 4.5px;
     filter:opacity(0);
-    transition:filter .7s,--Th 1.8s cubic-bezier(.6,0,.9,.6),--Tl 0s 3s,--Ta 0s 3s;
-    background-image:radial-gradient(circle at 30% 40%,var(--D1)),radial-gradient(circle at 72% 63%,var(--D1)),radial-gradient(circle at 18% 82%,var(--D2)),radial-gradient(circle at 56% 22%,var(--D2)),radial-gradient(circle at 44% 70%,var(--D3)),radial-gradient(circle at 84% 30%,var(--D3)),radial-gradient(circle at 26% 55%,var(--D3)),radial-gradient(circle at 10% 15%,var(--D4)),radial-gradient(circle at 63% 88%,var(--D4)),radial-gradient(circle at 38% 12%,var(--D4)),radial-gradient(circle at calc(40% - var(--Ty)*54px) calc(95% - var(--Ty)*284px),var(--D3)),radial-gradient(circle at calc(42% - var(--Ty)*32px) calc(93% - var(--Ty)*359px),var(--D3)),radial-gradient(circle at calc(44% - var(--Ty)*27px) calc(88% - var(--Ty)*411px),var(--D2)),radial-gradient(circle at calc(46% - var(--Ty)*14px) calc(98% - var(--Ty)*580px),var(--D4)),radial-gradient(circle at calc(49% - var(--Ty)*48px) calc(99% - var(--Ty)*424px),var(--D1)),radial-gradient(circle at calc(50% + var(--Ty)*71px) calc(97% - var(--Ty)*464px),var(--D4)),radial-gradient(circle at calc(53% + var(--Ty)*25px) calc(94% - var(--Ty)*289px),var(--D1)),radial-gradient(circle at calc(55% + var(--Ty)*21px) calc(88% - var(--Ty)*371px),var(--D1)),radial-gradient(circle at calc(56% + var(--Ty)*15px) calc(91% - var(--Ty)*395px),var(--D2)),radial-gradient(circle at calc(59% + var(--Ty)*57px) calc(92% - var(--Ty)*309px),var(--D2)),radial-gradient(circle at calc(64% + var(--Ty)*31px) calc(88% - var(--Ty)*334px),var(--D4)),radial-gradient(circle at calc(68% + var(--Ty)*82px) calc(86% - var(--Ty)*619px),var(--D3));
+    transition:filter .7s,--hearth-heat 1.8s cubic-bezier(.6,0,.9,.6),--burst-spent 0s 3s,--burst-armed 0s 3s;
+    background-image:radial-gradient(circle at 30% 40%,var(--ember-dot-1)),radial-gradient(circle at 72% 63%,var(--ember-dot-1)),radial-gradient(circle at 18% 82%,var(--ember-dot-2)),radial-gradient(circle at 56% 22%,var(--ember-dot-2)),radial-gradient(circle at 44% 70%,var(--ember-dot-3)),radial-gradient(circle at 84% 30%,var(--ember-dot-3)),radial-gradient(circle at 26% 55%,var(--ember-dot-3)),radial-gradient(circle at 10% 15%,var(--ember-dot-4)),radial-gradient(circle at 63% 88%,var(--ember-dot-4)),radial-gradient(circle at 38% 12%,var(--ember-dot-4)),radial-gradient(circle at calc(40% - var(--burst-flight)*54px) calc(95% - var(--burst-flight)*284px),var(--ember-dot-3)),radial-gradient(circle at calc(42% - var(--burst-flight)*32px) calc(93% - var(--burst-flight)*359px),var(--ember-dot-3)),radial-gradient(circle at calc(44% - var(--burst-flight)*27px) calc(88% - var(--burst-flight)*411px),var(--ember-dot-2)),radial-gradient(circle at calc(46% - var(--burst-flight)*14px) calc(98% - var(--burst-flight)*580px),var(--ember-dot-4)),radial-gradient(circle at calc(49% - var(--burst-flight)*48px) calc(99% - var(--burst-flight)*424px),var(--ember-dot-1)),radial-gradient(circle at calc(50% + var(--burst-flight)*71px) calc(97% - var(--burst-flight)*464px),var(--ember-dot-4)),radial-gradient(circle at calc(53% + var(--burst-flight)*25px) calc(94% - var(--burst-flight)*289px),var(--ember-dot-1)),radial-gradient(circle at calc(55% + var(--burst-flight)*21px) calc(88% - var(--burst-flight)*371px),var(--ember-dot-1)),radial-gradient(circle at calc(56% + var(--burst-flight)*15px) calc(91% - var(--burst-flight)*395px),var(--ember-dot-2)),radial-gradient(circle at calc(59% + var(--burst-flight)*57px) calc(92% - var(--burst-flight)*309px),var(--ember-dot-2)),radial-gradient(circle at calc(64% + var(--burst-flight)*31px) calc(88% - var(--burst-flight)*334px),var(--ember-dot-4)),radial-gradient(circle at calc(68% + var(--burst-flight)*82px) calc(86% - var(--burst-flight)*619px),var(--ember-dot-3));
     background-size:230px 340px,320px 420px,450px 540px,170px 300px,190px 260px,260px 300px,150px 230px,140px 240px,210px 250px,120px 200px,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto,auto;
-    mask:radial-gradient(80% calc(40% + 60%*var(--Te)) at bottom,#000 35%,#0009 65%,#0000 95%);
-    animation:Kr 26s linear -9s infinite paused,Kt 3.7s linear infinite paused
+    mask:radial-gradient(80% calc(40% + 60%*var(--ember-density)) at bottom,#000 35%,#0009 65%,#0000 95%);
+    animation:embers-rise 26s linear -9s infinite paused,embers-twinkle 3.7s linear infinite paused
   }
   &:has(~* [aria-label="Stop generation"],~* [aria-label=Stopping]){
     &::after{
-      --Tl:1
+      --burst-spent:1
     }
     &:where(:not(:has(~* .composer-tiptap:focus-within)),:has(~* .composer-tiptap p:only-child>.ProseMirror-trailingBreak:only-child))::after{
-      --Te:calc(min(1,.35 + var(--Th))*var(--Ta)*(1 - var(--Tl)));
-      transition:--Th 1.8s cubic-bezier(.6,0,.9,.6),--Tl 0s 2s,--Ta 0s 3s;
-      animation:Kr 26s linear -9s infinite paused,Kt 3.7s linear infinite paused,Kb 1.8s cubic-bezier(.12,.7,.3,1) forwards
+      --ember-density:calc(min(1,.35 + var(--hearth-heat))*var(--burst-armed)*(1 - var(--burst-spent)));
+      transition:--hearth-heat 1.8s cubic-bezier(.6,0,.9,.6),--burst-spent 0s 2s,--burst-armed 0s 3s;
+      animation:embers-rise 26s linear -9s infinite paused,embers-twinkle 3.7s linear infinite paused,embers-burst 1.8s cubic-bezier(.12,.7,.3,1) forwards
     }
   }
 }
-@keyframes Kq{
+/* Sidebar threads: the list kindles in on load; hover strikes a match and
+   lifts embers; the open thread is lit from below. */
+@keyframes glow-flicker{
   0%,to{
     opacity:.75
   }
@@ -424,18 +446,18 @@
     opacity:.72
   }
 }
-@keyframes Kk{
+@keyframes row-kindle{
   0%{
     opacity:0;
     translate:-6px
   }
 }
-@keyframes Ki{
+@keyframes hover-strike{
   to{
     background-position:18% 110%,46% 110%,77% 110%,160% 100%,0 0
   }
 }
-@keyframes Ku{
+@keyframes hover-embers{
   0%{
     background-position:18% 110%,46% 110%,77% 110%,160% 100%,0 0
   }
@@ -456,7 +478,7 @@
   }
 }
 [data-thread-item]{
-  animation:Kk .5s cubic-bezier(.2,.7,.3,1) calc(min(sibling-index(),14)*35ms) backwards;
+  animation:row-kindle .5s cubic-bezier(.2,.7,.3,1) calc(min(sibling-index(),14)*35ms) backwards;
   [data-sidebar-row]{
     isolation:isolate;
     transition:background-color .25s,background-position .45s,color .25s;
@@ -482,12 +504,12 @@
         position:absolute;
         inset:0;
         z-index:-1;
-        --Tk:radial-gradient(circle,#ffd08a 0 .9px,#ff7f36cc 1.5px,#0000 2.5px);
-        background:var(--Tk) 18% 110%/5px 5px no-repeat,var(--Tk) 46% 110%/5px 5px no-repeat,var(--Tk) 77% 110%/5px 5px no-repeat,linear-gradient(90deg,#0000,#ffb35c,#fff0c8,#0000) -60% 100%/40% 2px no-repeat,radial-gradient(120% 90% at 50% 130%,#ff6a2b2e,#0000 70%);
-        animation:Kq 3.9s linear infinite,Ki .55s cubic-bezier(.3,.7,.4,1) both,Ku 2.2s linear .55s infinite;
+        --hover-ember:radial-gradient(circle,#ffd08a 0 .9px,#ff7f36cc 1.5px,#0000 2.5px);
+        background:var(--hover-ember) 18% 110%/5px 5px no-repeat,var(--hover-ember) 46% 110%/5px 5px no-repeat,var(--hover-ember) 77% 110%/5px 5px no-repeat,linear-gradient(90deg,#0000,#ffb35c,#fff0c8,#0000) -60% 100%/40% 2px no-repeat,radial-gradient(120% 90% at 50% 130%,#ff6a2b2e,#0000 70%);
+        animation:glow-flicker 3.9s linear infinite,hover-strike .55s cubic-bezier(.3,.7,.4,1) both,hover-embers 2.2s linear .55s infinite;
         html:not(.dark) &{
-          --Tk:radial-gradient(circle,#ff6a00 0 .9px,#d9480fcc 1.5px,#0000 2.5px);
-          background-image:var(--Tk),var(--Tk),var(--Tk),linear-gradient(90deg,#0000,#e8590c,#ffa23a,#0000),radial-gradient(120% 90% at 50% 130%,#e8590c24,#0000 70%)
+          --hover-ember:radial-gradient(circle,#ff6a00 0 .9px,#d9480fcc 1.5px,#0000 2.5px);
+          background-image:var(--hover-ember),var(--hover-ember),var(--hover-ember),linear-gradient(90deg,#0000,#e8590c,#ffa23a,#0000),radial-gradient(120% 90% at 50% 130%,#e8590c24,#0000 70%)
         }
       }
     }
@@ -511,7 +533,7 @@
         position:absolute;
         inset:0;
         z-index:-1;
-        animation:Kq 3.9s linear infinite;
+        animation:glow-flicker 3.9s linear infinite;
         background:radial-gradient(70% 120% at 50% 130%,#ffa24d45,#0000 70%);
         html:not(.dark) &{
           background:radial-gradient(70% 120% at 50% 130%,#f2700f29,#0000 70%)
@@ -520,7 +542,10 @@
     }
   }
 }
-@keyframes Kz{
+/* Sword scrape for running work, plus one-off and looping status effects.
+   Statuses come from the row's aria-label ("Title, Working, Project"), which
+   T3 translates, so these match only when T3 is in English. */
+@keyframes scrape-travel{
   0%{
     left:-90px
   }
@@ -528,7 +553,7 @@
     left:100%
   }
 }
-@keyframes Ky{
+@keyframes scrape-sparks{
   0%{
     background-position:84px 34px,84px 34px,84px 34px,82px 32px,37px 32px,53px 22px,25px 27px,54px 8px,63px 22px,71px 27px,59px 30px,58px 12px,78px 29px
   }
@@ -557,7 +582,7 @@
     background-position:4px 42px,28px 42px,50px 43px,22px 41px,37px 32px,53px 22px,25px 27px,54px 8px,63px 22px,71px 27px,59px 30px,58px 12px,78px 29px
   }
 }
-@keyframes Kj{
+@keyframes scrape-crackle{
   0%,to{
     filter:drop-shadow(0 0 1.5px #ff8a3d)
   }
@@ -577,41 +602,41 @@
     filter:drop-shadow(0 0 3.5px #ffc061) brightness(1.4)
   }
 }
-@keyframes Kn{
+@keyframes status-signal{
   50%{
     box-shadow:inset 0 -14px 20px -8px #ffa24dbf,inset 0 0 0 1px #ff7f3659
   }
 }
-@keyframes Kd{
+@keyframes status-done-flare{
   35%{
     background-position:0 0;
     background-color:#ff7f3633
   }
 }
-@keyframes Km{
+@keyframes status-waiting{
   50%{
     box-shadow:inset 0 -10px 14px -10px #ff6a2b73
   }
 }
-@keyframes Kx{
+@keyframes status-failed-flash{
   0%{
     background-color:#ff3b2e4d
   }
 }
-@keyframes Kl{
+@keyframes status-limited-pulse{
   50%{
     opacity:.3
   }
 }
 [data-sidebar-row]{
   &:is([aria-label*=", Approval"],[aria-label*=", Input"],[aria-label*=", Request"]){
-    animation:Kn 2.4s ease-in-out infinite
+    animation:status-signal 2.4s ease-in-out infinite
   }
   &:is([aria-label*=", Done"],[aria-label*=", Woke"]):not([aria-current]){
-    animation:Kd 1.4s ease-out
+    animation:status-done-flare 1.4s ease-out
   }
   &[aria-label*=", Waiting"]{
-    animation:Km 4.5s ease-in-out infinite
+    animation:status-waiting 4.5s ease-in-out infinite
   }
   &:is([aria-label*=", Failed"],[aria-label*=", Limited"])::after{
     content:"";
@@ -620,31 +645,31 @@
     height:2px
   }
   &[aria-label*=", Failed"]{
-    animation:Kx 1.6s ease-out;
+    animation:status-failed-flash 1.6s ease-out;
     &::after{
       background:linear-gradient(90deg,#3a302880,#8a7a6a66 58%,#ff6a2b 60%,#0000 63%)
     }
   }
   &[aria-label*=", Limited"]::after{
     background:linear-gradient(90deg,#0000 20%,#ff6a2b 45%,#ffb35c 50%,#0000 55%);
-    animation:Kl 2.8s ease-in-out infinite
+    animation:status-limited-pulse 2.8s ease-in-out infinite
   }
 }
 html{
-  --Sa:radial-gradient(farthest-side at 0 50%,#fffbe6,#ffd27a 25%,#ff8a3d99 55%,#0000);
-  --Sb:radial-gradient(farthest-side at 0 50%,#fff3c4,#ffb04a 35%,#ff6a2b80 65%,#0000);
-  --Sc:radial-gradient(farthest-side at 0 50%,#ffe7a8,#ff8a3d 45%,#0000);
-  --Sd:radial-gradient(circle,#ffe7a8 0 .8px,#ff9a4ccc 1.4px,#0000 2.3px);
-  --Se:radial-gradient(circle,#fffbe8 0 1.1px,#ffc061 2.2px,#ff6a2b66 4px,#0000 6px);
-  --Sf:linear-gradient(90deg,#0000,#ff6a2b8c 60%,#ffd27a)
+  --scrape-comet-long:radial-gradient(farthest-side at 0 50%,#fffbe6,#ffd27a 25%,#ff8a3d99 55%,#0000);
+  --scrape-comet-mid:radial-gradient(farthest-side at 0 50%,#fff3c4,#ffb04a 35%,#ff6a2b80 65%,#0000);
+  --scrape-comet-short:radial-gradient(farthest-side at 0 50%,#ffe7a8,#ff8a3d 45%,#0000);
+  --scrape-ember:radial-gradient(circle,#ffe7a8 0 .8px,#ff9a4ccc 1.4px,#0000 2.3px);
+  --scrape-contact:radial-gradient(circle,#fffbe8 0 1.1px,#ffc061 2.2px,#ff6a2b66 4px,#0000 6px);
+  --scrape-trail:linear-gradient(90deg,#0000,#ff6a2b8c 60%,#ffd27a)
 }
 html:not(.dark){
-  --Sa:radial-gradient(farthest-side at 0 50%,#ff9f2e,#f76707 25%,#c2410c99 55%,#0000);
-  --Sb:radial-gradient(farthest-side at 0 50%,#ffab40,#f2700f 35%,#c2410c80 65%,#0000);
-  --Sc:radial-gradient(farthest-side at 0 50%,#ffa23a,#e8590c 45%,#0000);
-  --Sd:radial-gradient(circle,#ff9f2e 0 .8px,#e8590ccc 1.4px,#0000 2.3px);
-  --Se:radial-gradient(circle,#ffd08a 0 1.1px,#f76707 2.2px,#e8590c66 4px,#0000 6px);
-  --Sf:linear-gradient(90deg,#0000,#e8590c8c 60%,#f76707)
+  --scrape-comet-long:radial-gradient(farthest-side at 0 50%,#ff9f2e,#f76707 25%,#c2410c99 55%,#0000);
+  --scrape-comet-mid:radial-gradient(farthest-side at 0 50%,#ffab40,#f2700f 35%,#c2410c80 65%,#0000);
+  --scrape-comet-short:radial-gradient(farthest-side at 0 50%,#ffa23a,#e8590c 45%,#0000);
+  --scrape-ember:radial-gradient(circle,#ff9f2e 0 .8px,#e8590ccc 1.4px,#0000 2.3px);
+  --scrape-contact:radial-gradient(circle,#ffd08a 0 1.1px,#f76707 2.2px,#e8590c66 4px,#0000 6px);
+  --scrape-trail:linear-gradient(90deg,#0000,#e8590c8c 60%,#f76707)
 }
 [data-sidebar-row]:is([aria-label*=", Working"],[aria-label*=", Setting up"],[aria-label*=", Goal"])::after,[data-thread-details-card] li:has([aria-label^="Stop localhost"],[aria-label^="Stop subagent"])::after{
   content:"";
@@ -655,23 +680,25 @@ html:not(.dark){
   height:36px;
   z-index:-1;
   pointer-events:none;
-  background:var(--Sa),var(--Sb),var(--Sc),var(--Sd),var(--Sa),var(--Sc),var(--Sb),var(--Sd),var(--Sb),var(--Sc),var(--Sa),var(--Sd),var(--Se);
+  background:var(--scrape-comet-long),var(--scrape-comet-mid),var(--scrape-comet-short),var(--scrape-ember),var(--scrape-comet-long),var(--scrape-comet-short),var(--scrape-comet-mid),var(--scrape-ember),var(--scrape-comet-mid),var(--scrape-comet-short),var(--scrape-comet-long),var(--scrape-ember),var(--scrape-contact);
   background-size:13px 3px,9px 3px,6px 2px,5px 5px,13px 3px,6px 2px,9px 3px,5px 5px,9px 3px,6px 2px,13px 3px,5px 5px,12px 12px;
   background-repeat:no-repeat;
   border-bottom:2px solid;
-  border-image:var(--Sf) 1;
-  animation:Kz 1.6s linear infinite,Ky .5s linear infinite,Kj .43s linear infinite
+  border-image:var(--scrape-trail) 1;
+  animation:scrape-travel 1.6s linear infinite,scrape-sparks .5s linear infinite,scrape-crackle .43s linear infinite
 }
-@keyframes Kp{
+/* Thread details card: running servers and subagents share the scrape above;
+   buttons strike a spark on hover; section dividers become ember lines. */
+@keyframes details-strike{
   to{
     background-position:160% 100%
   }
 }
 [data-thread-details-card]{
-  --Tm:#ff7f36;
+  --details-accent:#ff7f36;
   html:not(.dark) &{
-    --Tm:#c2410c;
-    --Tq:#ffa23a
+    --details-accent:#c2410c;
+    --details-accent-tip:#ffa23a
   }
   li:has([aria-label^="Stop localhost"],[aria-label^="Stop subagent"]){
     overflow:clip;
@@ -681,17 +708,17 @@ html:not(.dark){
       position:absolute;
       inset:0;
       z-index:-1;
-      background:radial-gradient(120% 140% at 0 130%,rgb(from var(--Tm) r g b/.22),#0000 70%);
-      animation:Kq 3.9s linear infinite
+      background:radial-gradient(120% 140% at 0 130%,rgb(from var(--details-accent) r g b/.22),#0000 70%);
+      animation:glow-flicker 3.9s linear infinite
     }
   }
   button:hover:not(:disabled){
-    background-image:linear-gradient(90deg,#0000,var(--Tm),var(--Tq,#fff0c8),#0000);
+    background-image:linear-gradient(90deg,#0000,var(--details-accent),var(--details-accent-tip,#fff0c8),#0000);
     background-size:40% 1.5px;
     background-repeat:no-repeat;
     background-position:-60% 100%;
-    animation:Kp .45s cubic-bezier(.3,.7,.4,1) forwards;
-    box-shadow:0 0 14px -6px var(--Tm)
+    animation:details-strike .45s cubic-bezier(.3,.7,.4,1) forwards;
+    box-shadow:0 0 14px -6px var(--details-accent)
   }
   section{
     border-top-color:#0000;
@@ -704,7 +731,7 @@ html:not(.dark){
       right:6%;
       height:1px;
       pointer-events:none;
-      background:linear-gradient(90deg,#0000,var(--Tm),#0000)
+      background:linear-gradient(90deg,#0000,var(--details-accent),#0000)
     }
     &::before{
       opacity:.35;
@@ -712,16 +739,199 @@ html:not(.dark){
     }
     &:hover::before{
       opacity:1;
-      box-shadow:0 0 8px var(--Tm)
+      box-shadow:0 0 8px var(--details-accent)
     }
     h3{
       transition:color .3s
     }
     &:hover h3{
-      color:var(--Tm)
+      color:var(--details-accent)
     }
   }
 }
+
+/* Usage and context meters burn like fuses: a hot tip throws sparks. Near the
+   limit (warning) the fuse smoulders; at the limit (error) it flickers red.
+   The fill is the meter span sized by an inline max() width; its tone comes
+   from T3's bg-warning and bg-error classes. */
+@keyframes fuse-sparks{
+  0%{
+    background-position:1px 12px,6px 16px
+  }
+  to{
+    background-position:-1px -4px,8px 0
+  }
+}
+@keyframes fuse-smoulder{
+  0%,to{
+    opacity:.5
+  }
+  50%{
+    opacity:1
+  }
+}
+@keyframes fuse-alarm{
+  0%,to{
+    filter:drop-shadow(0 0 2px #ff3b2e)
+  }
+  13%{
+    filter:drop-shadow(0 0 4px #ff5a3d) brightness(1.5)
+  }
+  29%{
+    filter:drop-shadow(0 0 1px #c0261b) brightness(.7)
+  }
+  47%{
+    filter:drop-shadow(0 0 3px #ff4b3a) brightness(1.3)
+  }
+  68%{
+    filter:drop-shadow(0 0 1px #c0261b) brightness(.8)
+  }
+  84%{
+    filter:drop-shadow(0 0 4px #ff6a4d) brightness(1.6)
+  }
+}
+[data-thread-details-card] [aria-label]>span>span[style*="width: max("]{
+  --fuse-tip:radial-gradient(circle,#fffbe6 0 1px,#ffd27a 1.8px,#ff8a3d99 2.8px,#0000 3.5px);
+  overflow:visible;
+  background:linear-gradient(90deg,#6b2410,#c2410c 40%,#ff7f36 78%,#ffc879);
+  box-shadow:0 0 6px -1px #ff7f368c;
+  html:not(.dark) &{
+    --fuse-tip:radial-gradient(circle,#ffd08a 0 1px,#f76707 2px,#e8590c66 3px,#0000 3.6px);
+    background:linear-gradient(90deg,#9a3412,#d9480f 45%,#f76707 80%,#ffa23a);
+    box-shadow:0 0 5px -1px #e8590c73
+  }
+  &::before,&::after{
+    content:"";
+    position:absolute;
+    pointer-events:none
+  }
+  &::after{
+    right:-3.5px;
+    top:50%;
+    width:7px;
+    height:7px;
+    translate:0 -50%;
+    background:var(--fuse-tip);
+    animation:scrape-crackle .43s linear infinite
+  }
+  &::before{
+    right:-5px;
+    bottom:1px;
+    width:10px;
+    height:14px;
+    background:var(--scrape-ember),var(--scrape-ember);
+    background-size:4px 4px;
+    background-repeat:no-repeat;
+    animation:fuse-sparks .8s linear infinite
+  }
+  &[class~=bg-warning]{
+    background:linear-gradient(90deg,#3d1a0c,#7c2d12 55%,#c2410c);
+    box-shadow:none;
+    html:not(.dark) &{
+      background:linear-gradient(90deg,#b45309,#c2410c 60%,#9a3412)
+    }
+    &::before{
+      display:none
+    }
+    &::after{
+      animation:fuse-smoulder 2.6s ease-in-out infinite
+    }
+  }
+  &[class~=bg-error]{
+    --fuse-tip:radial-gradient(circle,#ffe4d6 0 1px,#ff5a3d 2px,#c0261b99 3px,#0000 3.6px);
+    background:linear-gradient(90deg,#4a0d08,#b91c1c 55%,#ff4b3a);
+    box-shadow:0 0 6px -1px #ff3b2e8c;
+    animation:glow-flicker 1.3s linear infinite;
+    html:not(.dark) &{
+      --fuse-tip:radial-gradient(circle,#ffb4a0 0 1px,#dc2626 2px,#b4231899 3px,#0000 3.6px);
+      background:linear-gradient(90deg,#7f1d1d,#b42318 55%,#e5484d);
+      box-shadow:0 0 5px -1px #b4231873
+    }
+    &::before{
+      display:none
+    }
+    &::after{
+      animation:fuse-alarm .5s linear infinite
+    }
+  }
+}
+
+/* Popups, menus and dialogs: a warm ember rim along the top edge and soft
+   torchlight falling from it. Static. The details card's panel popover and
+   media dialogs are transparent wrappers, so they are skipped. */
+:is([data-slot=menu-popup],[data-slot=popover-popup],[data-slot=combobox-popup],[data-slot=autocomplete-popup],[data-slot=preview-card-popup],[data-slot=select-popup]>div:has(>[data-slot=select-list]),[data-slot=tooltip-popup],[data-slot=dialog-popup],[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup]):not([class~=bg-transparent],:has([data-thread-details-card])){
+  --popup-rim:#ffaa6480;
+  --popup-light:#ff7f361f;
+  --popup-halo:#ff7f3661;
+  --popup-reach:72px;
+  border-color:#ff7f3638;
+  background-image:linear-gradient(90deg,#0000 6%,var(--popup-rim) 50%,#0000 94%),radial-gradient(100% var(--popup-reach) at 50% 0,var(--popup-light),#0000);
+  background-size:100% 1px,100% 100%;
+  background-position:top;
+  background-repeat:no-repeat;
+  box-shadow:0 18px 44px -18px #000c,0 -8px 24px -18px var(--popup-halo);
+  html:not(.dark) &{
+    --popup-rim:#e8590c73;
+    --popup-light:#f2700f14;
+    --popup-halo:#e8590c40;
+    border-color:#c2410c2e;
+    box-shadow:0 16px 40px -18px #0000008c,0 -8px 24px -18px var(--popup-halo)
+  }
+  &:is([data-slot=dialog-popup],[data-slot=alert-dialog-popup],[data-slot=command-dialog-popup]){
+    --popup-reach:150px;
+    box-shadow:inset 0 1px #ffb47a1a,0 24px 72px -20px #000000e6,0 -12px 40px -28px var(--popup-halo);
+    html:not(.dark) &{
+      box-shadow:0 24px 64px -24px #000000a6,0 -12px 40px -28px var(--popup-halo)
+    }
+  }
+  &[data-slot=tooltip-popup]{
+    --popup-reach:28px;
+    box-shadow:0 6px 16px -8px #0009;
+    html:not(.dark) &{
+      box-shadow:0 6px 16px -8px #0000004d
+    }
+  }
+}
+
+/* Text fields and selects borrow the composer's torch at a smaller size when
+   focused or open. Invalid fields keep T3's error ring. Switches that are on
+   smoulder like embers. */
+:is([data-slot=input-control][class]:has([data-slot=input]:focus-visible),[data-slot=textarea-control][class]:has([data-slot=textarea]:focus-visible)):not(:has([aria-invalid=true])),[data-slot=select-trigger]:is(:focus-visible,[data-popup-open]):not([aria-invalid=true]){
+  --torch-intensity:calc(var(--torch-swell)*(.7 + .22*var(--torch-flicker) + .08*var(--torch-crackle)));
+  --torch-flame:color-mix(in oklab,#ffc879 calc(var(--torch-intensity)*100%),#d8401a);
+  animation:torch-swell 5.3s ease-in-out infinite,torch-flicker 1.37s linear infinite,torch-crackle .43s linear infinite;
+  border-color:rgb(from var(--torch-flame) r g b/calc(.5 + var(--torch-intensity)*.4));
+  box-shadow:inset 0 0 0 1px rgb(from var(--torch-flame) r g b/calc(.08 + var(--torch-intensity)*.14)),0 calc(-1px - var(--torch-intensity)*2px) calc(6px + var(--torch-intensity)*8px) -3px rgb(from var(--torch-flame) r g b/calc(.2 + var(--torch-intensity)*.35));
+  html:not(.dark) &{
+    --torch-flame:color-mix(in oklab,#f76707 calc(var(--torch-intensity)*100%),#c2410c);
+    box-shadow:inset 0 0 0 1px rgb(from var(--torch-flame) r g b/calc(.06 + var(--torch-intensity)*.1)),0 calc(-1px - var(--torch-intensity)*2px) calc(6px + var(--torch-intensity)*8px) -3px rgb(from var(--torch-flame) r g b/calc(.12 + var(--torch-intensity)*.22))
+  }
+}
+@keyframes switch-smoulder{
+  0%,to{
+    box-shadow:0 0 8px -2px rgb(from var(--switch-ember) r g b/.5)
+  }
+  31%{
+    box-shadow:0 0 11px -2px rgb(from var(--switch-ember) r g b/.68)
+  }
+  58%{
+    box-shadow:0 0 7px -2px rgb(from var(--switch-ember) r g b/.42)
+  }
+  79%{
+    box-shadow:0 0 10px -2px rgb(from var(--switch-ember) r g b/.6)
+  }
+}
+[data-slot=switch][data-checked]:not([data-disabled],:focus-visible){
+  --switch-ember:#ff7f36;
+  animation:switch-smoulder 4.1s ease-in-out infinite;
+  html:not(.dark) &{
+    --switch-ember:#e8590c
+  }
+  [data-slot=switch-thumb]{
+    box-shadow:0 0 5px rgb(from var(--switch-ember) r g b/.6)
+  }
+}
+
 /* Switches, sliders, checkboxes and primary buttons use --primary. T3 maps it
    to messageAction, which is the composer's send button, so set it here and
    leave that button alone. */
@@ -733,6 +943,7 @@ html[data-theme-id]:not([data-theme-id=""]):root{
     --primary-foreground:#fff7ef
   }
 }
+/* Small touches across the app. */
 [data-slot=button]{
   transition:box-shadow .2s,transform .12s,background-color .2s;
   &:active{
@@ -786,9 +997,12 @@ html:not(.dark) ::selection{
   background:#c2410c2e
 }
 @media(prefers-reduced-motion:reduce){
-  [data-slot=composer-host],[data-workspace-area=conversation]::before,[data-thread-item],[data-thread-item] *,[data-sidebar-row]::before,[data-sidebar-row]::after,[data-thread-details-card] :is(button,li,section),[data-thread-details-card] li::before,[data-thread-details-card] li::after{
+  [data-slot=composer-host],[data-workspace-area=conversation]::before,[data-thread-item],[data-thread-item] *,[data-sidebar-row]::before,[data-sidebar-row]::after,[data-thread-details-card] :is(button,li,section),[data-thread-details-card] li::before,[data-thread-details-card] li::after,[data-thread-details-card] [aria-label]>span>span,[data-thread-details-card] [aria-label]>span>span::after,[data-slot=input-control],[data-slot=textarea-control],[data-slot=select-trigger],[data-slot=switch]{
     animation:none!important;
     transition:none!important
+  }
+  [data-thread-details-card] [aria-label]>span>span::before{
+    display:none!important
   }
   [data-workspace-area=conversation]::after{
     display:none!important
