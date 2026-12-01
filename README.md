@@ -49,7 +49,7 @@ Paste this into a T3 Code thread:
 - In the thread details card, the context and usage-limit meters burn toward their tip. Near a limit they smoulder; at the limit they flicker red.
 - Focused text fields and open selects flicker like a small torch, and switches that are on glow like embers.
 - Looping effects animate only opacity, transforms and brightness, so the compositor runs them without touching T3's main thread. The send burst, typing embers and running-thread sparks are the exceptions, and run only while they play.
-- The hearth, selected-thread and switch flicker, and the running-thread sparks, rest while T3 isn't the focused window (or nothing in it has focus).
+- The hearth, selected-thread glow, and switch flicker rest when T3 loses focus. Running-thread sparks keep animating.
 - The theme reduces its decorative motion when the system requests reduced motion.
 - Some effects follow T3's UI selectors. Future layout changes may require CSS updates.
 - Sidebar status effects, the send burst, and the details card's running-item sparks read T3's English labels. In other languages they stay off; the composer torch, typing embers, hover and selected-thread effects still work.

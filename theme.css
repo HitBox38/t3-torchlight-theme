@@ -5,7 +5,8 @@
    transform or filter, which the compositor runs off the main thread. Never
    animate a custom property, or derive one from an animated value, on an
    element with children: custom properties inherit, so every descendant is
-   restyled each frame. Ambient loops rest when the window is not focused.
+   restyled each frame. The hearth, selected-thread glow, and switch
+   flicker rest when the window is not focused.
 
    Registered numbers so the heat and burst values can be transitioned.
    --hearth-* drive the glow behind the chat; --burst-* the send burst. They
@@ -772,11 +773,6 @@ html:not(.dark){
   background-size:13px 3px,9px 3px,6px 2px,5px 5px,13px 3px,6px 2px,9px 3px,5px 5px,9px 3px,6px 2px,13px 3px,5px 5px,12px 12px,90px 2px;
   background-repeat:no-repeat;
   animation:scrape-travel 1.6s linear infinite,scrape-sparks .5s linear infinite,scrape-crackle .43s linear infinite
-}
-/* Out of focus, the sparks freeze; the comet keeps travelling on the
-   compositor, so running threads still read as running. */
-html:not(:focus-within) [data-sidebar-row]:is([aria-label*=", Working"],[aria-label*=", Setting up"],[aria-label*=", Goal"])::after{
-  animation-play-state:running,paused
 }
 html:not(.dark) [data-sidebar-row]:is([aria-label*=", Working"],[aria-label*=", Setting up"],[aria-label*=", Goal"])::after,html:not(.dark) [data-thread-details-card] li:has([aria-label^="Stop localhost"],[aria-label^="Stop subagent"])::after{
   background:radial-gradient(farthest-side at 0 50%,#ff9f2e,#f76707 25%,#c2410c99 55%,#0000),radial-gradient(farthest-side at 0 50%,#ffab40,#f2700f 35%,#c2410c80 65%,#0000),radial-gradient(farthest-side at 0 50%,#ffa23a,#e8590c 45%,#0000),radial-gradient(circle,#ff9f2e 0 .8px,#e8590ccc 1.4px,#0000 2.3px),radial-gradient(farthest-side at 0 50%,#ff9f2e,#f76707 25%,#c2410c99 55%,#0000),radial-gradient(farthest-side at 0 50%,#ffa23a,#e8590c 45%,#0000),radial-gradient(farthest-side at 0 50%,#ffab40,#f2700f 35%,#c2410c80 65%,#0000),radial-gradient(circle,#ff9f2e 0 .8px,#e8590ccc 1.4px,#0000 2.3px),radial-gradient(farthest-side at 0 50%,#ffab40,#f2700f 35%,#c2410c80 65%,#0000),radial-gradient(farthest-side at 0 50%,#ffa23a,#e8590c 45%,#0000),radial-gradient(farthest-side at 0 50%,#ff9f2e,#f76707 25%,#c2410c99 55%,#0000),radial-gradient(circle,#ff9f2e 0 .8px,#e8590ccc 1.4px,#0000 2.3px),radial-gradient(circle,#ffd08a 0 1.1px,#f76707 2.2px,#e8590c66 4px,#0000 6px),linear-gradient(90deg,#0000,#e8590c8c 60%,#f76707) 0 100%/90px 2px;
