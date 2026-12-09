@@ -376,6 +376,15 @@ html:not(.dark){
     }
   }
 }
+/* The context row under the composer is T3 glass, which paints a square
+   dark plate over the hearth and cuts off the composer's glow. Let the row
+   sit on the hearth like the rest of the chat area. */
+[data-slot=composer-shell] [data-slot=composer-context-strip]{
+  background-color:transparent;
+  background-image:none;
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none
+}
 /* Chat area. ::before is the hearth glow; ::after holds the embers.
    Heat builds over 12s while the composer has text; 2, 4 and 7 typed lines add
    fuel. Fuel is set on the pseudo-elements, not the chat area, so its
